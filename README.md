@@ -1,5 +1,32 @@
 # Ágora: o Jogo da Imitação
 
+## English summary
+
+Ágora is a gateway for open LLMs, built as the final project of a Computer Networks course (UFES, 2026) by Matheus Santos de Moura and Yan Maia. On top of it runs a real-time Turing test game: players chat in a room where one participant is an AI, and vote on who it is.
+
+**What it does**
+
+- Routes requests to several inference nodes (Ollama, plus optional OpenAI-compatible and Claude APIs) and streams tokens over SSE. The game runs over WebSocket.
+- Balances load with four policies, switchable at runtime: round-robin, least queue, least latency and peak EWMA.
+- Checks node health and, if a node fails in the middle of a response, restarts it on another one.
+- Limits concurrency per node, with FIFO or priority queues.
+- Reports time to first token, tokens per second and throughput on a live dashboard.
+
+**Results** (three simulated nodes, one of them 3x slower)
+
+| | Baseline | Improved |
+| --- | --- | --- |
+| p95 time to first token | 4.8 s (round-robin) | 1.3 s (peak EWMA) |
+| Failed requests when a node breaks | 5 of 27 | 0 of 30 |
+
+**Stack:** Python, FastAPI, WebSocket, SSE, Docker Compose, Ollama, pytest.
+
+**Run it:** `cp .env.example .env && docker compose up -d --build`, then open http://localhost:8000.
+
+AI assistants helped write part of the code and documentation, as stated below. The full documentation is in Portuguese.
+
+---
+
 Trabalho de Redes de Computadores (UFES, Prof. Magnos Martinello), Projeto 1: Gateway distribuído de LLMs abertos.
 
 **Dupla:** Matheus Santos de Moura · Yan Maia
